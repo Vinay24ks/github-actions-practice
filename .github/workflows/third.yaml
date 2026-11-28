@@ -1,0 +1,45 @@
+name: Third
+
+on:
+  workflow_dispatch
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate Health Report
+        run: |
+          echo "=================================" > health-report.txt
+          echo "       SYSTEM HEALTH REPORT" >> health-report.txt
+          echo "=================================" >> health-report.txt
+
+          echo "" >> health-report.txt
+          echo "Date and Time:" >> health-report.txt
+          date >> health-report.txt
+
+          echo "" >> health-report.txt
+          echo "Disk Usage:" >> health-report.txt
+          df -hT >> health-report.txt
+
+          echo "" >> health-report.txt
+          echo "Memory Usage:" >> health-report.txt
+          free -h >> health-report.txt
+
+          echo "" >> health-report.txt
+          echo "CPU Information:" >> health-report.txt
+          nproc >> health-report.txt
+
+          echo "" >> health-report.txt
+          echo "System Uptime:" >> health-report.txt
+          uptime >> health-report.txt
+
+      - name: Display Health Report
+        run: cat health-report.txt
+
+      - name: Upload Health Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: system-health-report
+          path: health-report.txt
+          retention-days: 7
