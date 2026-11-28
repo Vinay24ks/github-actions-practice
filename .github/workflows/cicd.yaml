@@ -15,7 +15,7 @@ jobs:
       - name: running test
         run: echo "running test"
   deploy:
-    runs-on: deploying
+    runs-on: ubuntu-latest
     steps:
       - name: deploying
         run: echo "deploying the app"
