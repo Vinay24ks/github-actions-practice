@@ -8,5 +8,6 @@ jobs:
 
     steps:
       - name: health report
-        run: df -hT
-        run: free -h
+        run: |
+          df -hT
+          free -h
