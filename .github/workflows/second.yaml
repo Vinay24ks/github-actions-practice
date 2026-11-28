@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: health report
-        run: |
-          df -hT
-          free -h
+    - name: health report
+      run: |
+        df -hT
+        free -h
