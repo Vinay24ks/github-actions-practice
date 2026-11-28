@@ -1,0 +1,32 @@
+name: CICD
+
+on:
+  workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: running build
+        run: echo "running build"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: running test
+        run: echo "running test"
+  deploy:
+    runs-on: deploying
+    steps:
+      - name: deploying
+        run: echo "deploying the app"
+
+  health-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: health checks
+        run: |
+          df -h
+          free -h
+          uptime
+          echo "success"
+        
