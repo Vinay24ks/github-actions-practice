@@ -38,7 +38,7 @@ jobs:
         run: cat health-report.txt
 
       - name: Upload Health Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: system-health-report
           path: health-report.txt
