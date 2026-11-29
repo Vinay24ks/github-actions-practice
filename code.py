@@ -1,4 +1,4 @@
-#simple addition program
+#simple addition program 1
 a = int(input("enter first number"))
 b = int(input("enter second number"))
 sum = a+b
