@@ -1,0 +1,16 @@
+name: Linter
+
+on: 
+  push:
+    paths: "*.py"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout
+        uses: actions/checkout@v4
+      - name: install linter
+        run: pip install ruff
+      - name: run linter
+        run: ruff .
