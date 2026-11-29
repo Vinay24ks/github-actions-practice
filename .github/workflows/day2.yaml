@@ -13,6 +13,15 @@ jobs:
         run: echo "test completed"
       - name: artifact
         run: |
-          df -h
-          uptime
-          
+          echo "System Uptime:" >> health-report.txt
+          uptime >> health-report.txt
+
+      - name: Display Health Report
+        run: cat health-report.txt
+
+      - name: Upload Health Report
+        uses: actions/upload-artifact@v5
+        with:
+          name: system-health-report
+          path: health-report.txt
+          retention-days: 7
