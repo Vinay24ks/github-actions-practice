@@ -1,0 +1,18 @@
+name: CI-pipeline
+
+on: workflow_dispatch
+
+jobs: 
+  building:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: build
+        run: echo "build completed"
+      - name: test
+        run: echo "test completed"
+      - name: artifact
+        run: |
+          df -h
+          uptime
+          
